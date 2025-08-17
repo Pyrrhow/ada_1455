@@ -1,0 +1,31 @@
+nav {
+  background: #f8f8f8;
+  padding: 10px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+
+  ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+  }
+
+  li {
+    a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 4px;
+      transition: background 0.2s, color 0.2s;
+
+      &:hover,
+      &:focus {
+        background: #333;
+        color: #fff;
+      }
+    }
+  }
+}
