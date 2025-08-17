@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProductService } from '../../services/product';
 import { IProduct } from '../../models/product.model';
@@ -11,9 +11,18 @@ import { CardProduto } from '../../components/card-produto/card-produto';
   templateUrl: './home.html',
   styleUrls: ['./home.scss']
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   products: IProduct[] = [];
+  filteredProducts: IProduct[] = [];
   loading = true;
+
+  private searchHandler = (event: Event) => {
+    const value = (event as CustomEvent<string>).detail.toLowerCase();
+    this.filteredProducts = this.products.filter(p =>
+      p.title.toLowerCase().includes(value) ||
+      p.description.toLowerCase().includes(value)
+    );
+  };
 
   constructor(private productService: ProductService) {}
 
@@ -21,6 +30,7 @@ export class HomeComponent implements OnInit {
     this.productService.getAllProducts().subscribe({
       next: (response) => {
         this.products = response.products;
+        this.filteredProducts = [...this.products]; // inicia sem filtro
         this.loading = false;
       },
       error: (err) => {
@@ -28,5 +38,11 @@ export class HomeComponent implements OnInit {
         this.loading = false;
       }
     });
+
+    window.addEventListener('searchProducts', this.searchHandler);
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('searchProducts', this.searchHandler);
   }
 }
