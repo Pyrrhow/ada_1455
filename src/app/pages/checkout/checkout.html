@@ -1,0 +1,53 @@
+<div class="container py-4">
+  <h2 class="mb-4">Finalizar Compra</h2>
+
+  <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" novalidate>
+
+    <!-- Nome -->
+    <div class="mb-3">
+      <label class="form-label">Nome Completo</label>
+      <input type="text" class="form-control" formControlName="name">
+      <div class="text-danger" *ngIf="f['name'].touched && f['name'].invalid">
+        @if (f['name'].errors?.['required']) {
+          <small>Nome é obrigatório.</small>
+        }
+        @if (f['name'].errors?.['minlength']) {
+          <small>Nome deve ter pelo menos 3 caracteres.</small>
+        }
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">E-mail</label>
+      <input type="email" class="form-control" formControlName="email">
+      <div class="text-danger" *ngIf="f['email'].touched && f['email'].invalid">
+        @if (f['email'].errors?.['required']) {
+          <small>E-mail é obrigatório.</small>
+        }
+        @if (f['email'].errors?.['email']) {
+          <small>Digite um e-mail válido.</small>
+        }
+      </div>
+    </div>
+
+    <!-- Endereço -->
+    <div class="mb-3">
+      <label class="form-label">Endereço</label>
+      <textarea class="form-control" formControlName="address" rows="3"></textarea>
+      <div class="text-danger" *ngIf="f['address'].touched && f['address'].invalid">
+        @if (f['address'].errors?.['required']) {
+          <small>Endereço é obrigatório.</small>
+        }
+        @if (f['address'].errors?.['minlength']) {
+          <small>Endereço deve ter pelo menos 5 caracteres.</small>
+        }
+      </div>
+    </div>
+
+    <!-- Botão -->
+    <button type="submit" class="btn btn-success" [disabled]="checkoutForm.invalid">
+      Finalizar Compra
+    </button>
+  </form>
+</div>
